@@ -1,0 +1,44 @@
+<div class="p-3 rounded mb-2" style="background-color:#eaf4fb; border:1px solid #b6d4f0;">
+    <h6 class="fw-semibold mb-3" style="color:#1a5276;">
+        <i class="bi bi-pencil-square me-1"></i>Thông tin sách
+    </h6>
+
+    <div class="row align-items-center mb-3">
+        <input type="hidden" id="bookId" value="0" />
+    </div>
+
+    <div class="row align-items-center mb-3 g-2">
+        <label class="col-sm-2 col-form-label fw-semibold">Tên sách</label>
+        <div class="col-sm-3">
+            <input type="text" id="bookTitle" class="form-control" placeholder="Nhập tên sách" />
+            <span id="errTitle" class="text-danger small"></span>
+
+        </div>
+        <label class="col-sm-1 col-form-label fw-semibold text-center">Tác giả</label>
+        <div class="col-sm-3">
+            <input type="text" id="bookAuthor" class="form-control" placeholder="Nhập tác giả" />
+            <span id="errAuthor" class="text-danger small"></span>
+
+        </div>
+        <label class="col-sm-1 col-form-label fw-semibold text-center" style="white-space:nowrap">Giá (VNĐ)</label>
+        <div class="col-sm-2">
+            <input type="number" id="bookPrice" class="form-control" placeholder="Nhập giá" min="1" />
+            <span id="errPrice" class="text-danger small"></span>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-10 offset-sm-2">
+            <button class="btn btn-primary me-2" onclick="addBook()">
+                <i class="bi bi-plus-circle me-1"></i>Thêm mới
+            </button>
+            <button class="btn btn-success me-2" onclick="updateBook()">
+                <i class="bi bi-pencil-fill me-1"></i>Cập nhật
+            </button>
+            <button class="btn btn-secondary" onclick="resetForm()">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Làm lại
+            </button>
+        </div>
+    </div>
+</div>

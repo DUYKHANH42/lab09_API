@@ -1,0 +1,53 @@
+<div>
+    <h6 class="fw-semibold mb-3" style="color:#1a5276;">
+        <i class="bi bi-list-ul me-1"></i>Danh sách sách
+    </h6>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle mb-2">
+            <thead class="text-center" style="background-color:#d6eaf8;">
+                <tr>
+                    <th style="width:60px">Id</th>
+                    <th>Tên sách</th>
+                    <th>Tác giả</th>
+                    <th style="width:140px">Giá (VNĐ)</th>
+                    <th style="width:170px">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="bookTableBody">
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">
+                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                        Đang tải dữ liệu...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="text-muted small mb-0">
+        Tổng số sách: <strong id="bookCount">0</strong>
+    </p>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Xác nhận xóa
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc muốn xóa cuốn sách <strong id="deleteBookTitle"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                    <i class="bi bi-trash me-1"></i>Xóa
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
