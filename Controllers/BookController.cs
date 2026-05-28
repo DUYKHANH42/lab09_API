@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace lab09_API.Controllers
 {
+    [ApiController]
     public class BookController : Controller  
     {
         private readonly AppDbContext _context;
@@ -40,6 +41,7 @@ namespace lab09_API.Controllers
         {
             var existing = _context.Books.Find(id);
             if (existing == null) return NotFound();
+            if (!ModelState.IsValid) return BadRequest(ModelState);
             existing.Title = book.Title;
             existing.Author = book.Author;
             existing.Price = book.Price;

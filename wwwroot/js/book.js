@@ -75,6 +75,9 @@ function editBook(id) {
             $("#bookAuthor").val(b.author);
             $("#bookPrice").val(b.price);
             $("#bookTitle").focus();
+            $("#btnAdd").prop("disabled", true);
+            $("#btnUpdate").prop("disabled", false);
+
         },
         error: function () {
             showToast("Không thể tải thông tin sách!", "danger");
@@ -143,6 +146,9 @@ function resetForm() {
     $("#bookTitle").val("");
     $("#bookAuthor").val("");
     $("#bookPrice").val("");
+    $("#btnAdd").prop("disabled", false);
+    $("#btnUpdate").prop("disabled", true);
+
 }
 function openDeleteModal(id, title) {
     deleteId = id;
@@ -176,14 +182,6 @@ function getFormData() {
         price: parseFloat($("#bookPrice").val()) || 0
     };
 }
-
-function resetForm() {
-    $("#bookId").val(0);
-    $("#bookTitle").val("");
-    $("#bookAuthor").val("");
-    $("#bookPrice").val("");
-}
-
 function formatPrice(price) {
     return new Intl.NumberFormat("vi-VN").format(price);
 }
@@ -228,7 +226,6 @@ function showToast(message, type) {
     el.addEventListener("hidden.bs.toast", () => el.remove());
 }
 
-// ===================== INIT =====================
 $(document).ready(function () {
     loadBooks();
 });
